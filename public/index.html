@@ -1,795 +1,538 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كاش بلوس موبايل - قروض سريعة وآمنة | Cash Plus Mobile</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --teal: #008F95;
-            --teal-hover: #00767B;
-            --teal-dark: #0A3136;
-            --yellow: #F5B913;
-            --yellow-hover: #E0A406;
-            --white: #ffffff;
-            --text-dark: #122224;
-            --text-gray: #4A5D60;
-            --glass-bg: rgba(255, 255, 255, 0.75);
-            --glass-border: rgba(0, 143, 149, 0.15);
-            --glass-shadow: 0 12px 32px rgba(0, 143, 149, 0.1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        body {
-            background-color: #F3F9F9;
-            color: var(--text-dark);
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Decorative Background Orbs */
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: -1;
-            animation: float 15s infinite alternate ease-in-out;
-        }
-
-        .orb-1 {
-            width: 450px;
-            height: 450px;
-            background: rgba(0, 143, 149, 0.25);
-            top: -100px;
-            right: -100px;
-        }
-
-        .orb-2 {
-            width: 350px;
-            height: 350px;
-            background: rgba(245, 185, 19, 0.2);
-            bottom: 10%;
-            left: 5%;
-            animation-delay: -5s;
-        }
-
-        .orb-3 {
-            width: 380px;
-            height: 380px;
-            background: rgba(0, 143, 149, 0.15);
-            top: 40%;
-            right: 30%;
-            animation-duration: 20s;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-40px, 40px) scale(1.08); }
-            100% { transform: translate(20px, -50px) scale(0.95); }
-        }
-
-        /* Navbar with Cash Plus Identity */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        /* Cash Plus Logo Branding */
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-mark {
-            width: 44px;
-            height: 44px;
-        }
-
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.1;
-        }
-
-        .logo-title {
-            font-size: 19px;
-            font-weight: 900;
-            letter-spacing: 0.2px;
-        }
-
-        .logo-cash { color: var(--teal); }
-        .logo-plus { color: var(--yellow); }
-
-        .logo-subtitle {
-            font-size: 9px;
-            font-weight: 800;
-            color: var(--teal);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 700;
-            font-size: 15px;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--teal);
-        }
-
-        /* Hero Section */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 60px 5%;
-            min-height: 82vh;
-            gap: 50px;
-            flex-wrap: wrap;
-        }
-
-        .hero-content {
-            flex: 1.1;
-            min-width: 320px;
-            text-align: right;
-        }
-
-        .badges {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            background: rgba(0, 143, 149, 0.08);
-            backdrop-filter: blur(10px);
-            padding: 8px 18px;
-            border-radius: 50px;
-            border: 1px solid rgba(0, 143, 149, 0.2);
-            font-weight: 700;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--teal-dark);
-        }
-
-        .badge i {
-            color: var(--teal);
-        }
-
-        .hero-content h1 {
-            font-size: 3rem;
-            line-height: 1.3;
-            margin-bottom: 20px;
-            font-weight: 900;
-            color: var(--teal-dark);
-        }
-
-        .hero-content h1 span {
-            color: var(--teal);
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero-content h1 span::after {
-            content: '';
-            position: absolute;
-            bottom: 4px;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: var(--yellow);
-            z-index: -1;
-            opacity: 0.4;
-            border-radius: 2px;
-        }
-
-        .hero-content p {
-            font-size: 1.15rem;
-            color: var(--text-gray);
-            margin-bottom: 35px;
-            line-height: 1.8;
-            max-width: 600px;
-        }
-
-        /* Calculator Wrapper */
-        .calculator-wrapper {
-            flex: 0.9;
-            min-width: 350px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            border-radius: 24px;
-            box-shadow: var(--glass-shadow);
-            border: 1.5px solid var(--glass-border);
-            width: 100%;
-            max-width: 440px;
-            padding: 35px 28px;
-            transition: transform 0.3s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .calc-header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .calc-header h2 {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--teal-dark);
-            margin-bottom: 6px;
-        }
-
-        .calc-header p {
-            color: var(--text-gray);
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .input-group {
-            margin-bottom: 25px;
-        }
-
-        .label-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .label-row label {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--teal-dark);
-        }
-
-        .label-row span {
-            font-size: 18px;
-            color: var(--teal);
-            font-weight: 800;
-        }
-
-        input[type=range] {
-            -webkit-appearance: none;
-            width: 100%;
-            background: transparent;
-            direction: ltr; /* Ensure native slider works consistently */
-        }
-
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 22px;
-            width: 22px;
-            border-radius: 50%;
-            background: var(--teal);
-            cursor: pointer;
-            margin-top: -8px;
-            box-shadow: 0 2px 8px rgba(0, 143, 149, 0.5);
-            border: 2px solid white;
-            transition: background 0.1s;
-        }
-
-        input[type=range]::-webkit-slider-thumb:hover {
-            background: var(--yellow);
-            box-shadow: 0 2px 8px rgba(245, 185, 19, 0.5);
-        }
-
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 6px;
-            cursor: pointer;
-            background: rgba(0, 143, 149, 0.15);
-            border-radius: 4px;
-        }
-
-        .slider-limits {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            font-weight: 600;
-            color: #7A8B8D;
-            margin-top: 8px;
-        }
-
-        .result-box {
-            background: rgba(0, 143, 149, 0.05);
-            border-radius: 16px;
-            padding: 18px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            border: 1px solid rgba(0, 143, 149, 0.15);
-        }
-
-        .result-box label {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--teal-dark);
-        }
-
-        .result-box .monthly-payment {
-            font-size: 24px;
-            color: var(--teal);
-            font-weight: 800;
-        }
-
-        .btn-apply {
-            width: 100%;
-            background-color: var(--teal);
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 14px;
-            font-size: 17px;
-            font-weight: 800;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0, 143, 149, 0.25);
-        }
-
-        .btn-apply:hover {
-            background-color: var(--teal-hover);
-            box-shadow: 0 6px 20px rgba(0, 143, 149, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .btn-apply i {
-            transition: transform 0.2s ease;
-        }
-
-        .btn-apply:hover i {
-            transform: translateX(-4px);
-        }
-
-        /* Features Section */
-        .about {
-            padding: 80px 5%;
-            text-align: center;
-        }
-
-        .about h2 {
-            font-size: 2.3rem;
-            font-weight: 800;
-            color: var(--teal-dark);
-            margin-bottom: 12px;
-        }
-
-        .about .subtitle-section {
-            font-size: 1.1rem;
-            color: var(--text-gray);
-            margin-bottom: 50px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--glass-bg);
-            border-radius: 20px;
-            padding: 40px 25px;
-            backdrop-filter: blur(12px);
-            border: 1.5px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 16px 36px rgba(0, 143, 149, 0.15);
-        }
-
-        .feature-card .icon-box {
-            width: 75px;
-            height: 75px;
-            background: rgba(0, 143, 149, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            color: var(--teal);
-            font-size: 2rem;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .feature-card:hover .icon-box {
-            background: var(--teal);
-            color: white;
-        }
-
-        .feature-card h3 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--teal-dark);
-            margin-bottom: 15px;
-        }
-
-        .feature-card p {
-            color: var(--text-gray);
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--teal-dark);
-            color: white;
-            padding: 60px 5% 25px;
-            margin-top: 60px;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-col {
-            flex: 1;
-            min-width: 220px;
-        }
-
-        .footer-col .logo-container {
-            margin-bottom: 20px;
-        }
-
-        .footer-col .logo-cash { color: #ffffff; }
-
-        .footer-col p {
-            color: #A2C2C5;
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 20px;
-            max-width: 280px;
-        }
-
-        .footer-col h4 {
-            margin-bottom: 20px;
-            color: var(--yellow);
-            font-size: 17px;
-            font-weight: 700;
-            position: relative;
-            padding-bottom: 8px;
-        }
-
-        .footer-col h4::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 35px;
-            height: 2px;
-            background: var(--yellow);
-        }
-
-        .footer-col a {
-            color: #D2E5E7;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 12px;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        .footer-col a:hover {
-            color: var(--yellow);
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-icons a {
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            color: white;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .social-icons a:hover {
-            background: var(--yellow);
-            color: var(--teal-dark);
-        }
-
-        .copyright {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 25px;
-            text-align: center;
-            color: #A2C2C5;
-            font-size: 13px;
-        }
-
-        /* Responsive */
-        @media (max-width: 968px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 40px 5%;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank With Us &amp; Financing — Loan Application</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          },
+          colors: {
+            brand: {
+              page: '#f5f2ec',
+              greenDark: '#0b5d3b',
+              greenMid: '#14774d',
+              greenSoft: '#e6f3ec',
+              gold: '#d49b27',
+              goldLight: '#f3c14b',
+              goldSoft: '#fdf4df',
+              navy: '#0c3b52',
+              navyDeep: '#072738',
             }
-            .hero-content {
-                text-align: center;
-            }
-            .badges {
-                justify-content: center;
-            }
-            .hero-content p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            .hero-content h1 {
-                font-size: 2.4rem;
-            }
+          }
         }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    /* Custom styling for curved hero wave borders and custom range input */
+    .hero-wave-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #ffffff 0%, #f8fbfa 52%, #e8eff2 100%);
+      border-bottom: 8px solid #0b5d3b;
+    }
+
+    .hero-wave-wrapper::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      background: #d49b27;
+      clip-path: ellipse(75% 100% at 35% 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-wave-wrapper::after {
+      content: "";
+      position: absolute;
+      left: -5%;
+      right: -5%;
+      bottom: -8px;
+      height: 36px;
+      background: #0b5d3b;
+      clip-path: ellipse(72% 100% at 32% 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Stacked Gold Coins visual */
+    .coin {
+      width: 24px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c68a1b, #f3c65f, #b97d14);
+      border: 1px solid #9d680b;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].loan-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        #14774d 0%,
+        #14774d var(--progress, 0%),
+        #cfd6d3 var(--progress, 0%),
+        #cfd6d3 100%
+      );
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].loan-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #14774d;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 93, 59, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].loan-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].loan-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #14774d;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 93, 59, 0.35);
+      cursor: pointer;
+    }
+  </style>
 </head>
+<body class="bg-brand-page text-slate-900 font-sans antialiased pb-14 selection:bg-brand-greenDark selection:text-white">
 
-<body>
+  <!-- 1. TOP HERO BANNER -->
+  <header class="hero-wave-wrapper">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-12 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-6 lg:gap-8">
+      
+      <!-- Brand Logo -->
+      <a href="#application" class="flex items-center justify-center lg:justify-start gap-3.5 group focus:outline-none">
+        <div class="w-14 h-14 rounded-2xl bg-brand-greenSoft border border-[#cde4d8] grid place-items-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8 text-brand-greenDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10h18" />
+            <path d="M5 10v8" />
+            <path d="M10 10v8" />
+            <path d="M14 10v8" />
+            <path d="M19 10v8" />
+            <path d="M2 18h20" />
+            <path d="M12 3L2 9h20L12 3z" />
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="text-lg sm:text-xl font-extrabold leading-tight text-brand-greenDark">
+            Bank With Us <span class="block text-brand-gold font-bold">&amp; Financing</span>
+          </div>
+          <div class="text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-0.5">
+            Your Goals. Our Priority.
+          </div>
+        </div>
+      </a>
 
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+      <!-- Center Hero Copy & Badges -->
+      <div class="text-center">
+        <h1 class="text-2xl sm:text-3xl lg:text-[2rem] font-extrabold leading-tight text-brand-greenDark tracking-tight">
+          Flexible Loans for a <span class="text-brand-gold">Brighter Tomorrow</span>
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm font-semibold text-slate-600">
+          Personal Loans <span class="mx-1.5 text-slate-300">|</span> Business Financing <span class="mx-1.5 text-slate-300">|</span> Growth Support
+        </p>
 
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="#home" class="logo-container">
-            <!-- Cash Plus Official Bird-Sphere Logo Symbol -->
-            <svg class="logo-mark" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="46" fill="#008F95" />
-                <path d="M 12,56 A 46 46 0 0 0 88 56 C 77,75 56,92 12,56 Z" fill="#F5B913" />
-                <path d="M 16,60 C 14,35 40,16 61,28 C 40,19 23,37 28,53 C 31,62 44,62 55,53 C 64,46 70,28 55,28 C 44,28 40,43 47,55 C 52,64 61,62 66,51" 
-                      fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-                <polygon points="34,20 18,28 26,44" fill="#ffffff" />
+        <!-- Trust Badges -->
+        <div class="mt-3.5 flex flex-wrap justify-center gap-2 sm:gap-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-greenDark bg-white/90 px-3 py-1 rounded-full border border-[#d7e5de] shadow-xs">
+            <svg class="w-3.5 h-3.5 text-brand-greenMid" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
             </svg>
-            <div class="logo-text">
-                <div class="logo-title">
-                    <span class="logo-cash">CASH</span> <span class="logo-plus">PLUS</span>
-                </div>
-                <div class="logo-subtitle">MOBILE</div>
-            </div>
-        </a>
-        <div class="nav-links">
-            <a href="#home">الرئيسية</a>
-            <a href="#about">لماذا كاش بلوس؟</a>
-            <a href="#faq">الأسئلة الشائعة</a>
-            <a href="#contact">اتصل بنا</a>
+            Secure &amp; Trusted
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-greenDark bg-white/90 px-3 py-1 rounded-full border border-[#d7e5de] shadow-xs">
+            <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+            Fast Approval
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-greenDark bg-white/90 px-3 py-1 rounded-full border border-[#d7e5de] shadow-xs">
+            <svg class="w-3.5 h-3.5 text-brand-greenMid" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            Flexible Repayment
+          </span>
         </div>
-    </nav>
+      </div>
 
-    <!-- Hero Section with Moroccan Dirham Calculator -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="badges">
-                <div class="badge"><i class="fa-solid fa-bolt"></i> موافقة فورية وسريعة</div>
-                <div class="badge"><i class="fa-solid fa-shield-halved"></i> أمان وحماية على المستوى البنكي</div>
-            </div>
-            <h1>حقق مشاريعك اليوم مع <span>قروض كاش بلوس</span></h1>
-            <p>احصل على التمويل الذي تحتاجه فوراً ومباشرةً في حسابك كاش بلوس موبايل بالمغرب. بدون تعقيدات، وبشروط سداد مرنة وأسعار تفضيلية تناسب ميزانيتك.</p>
+      <!-- Right Visual: Handwritten Note + Stacked Gold Coins & House -->
+      <div class="relative flex items-end justify-center lg:justify-end pt-4 lg:pt-0" aria-hidden="true">
+        <div class="font-handwriting text-xl sm:text-2xl font-bold leading-none text-brand-navy -rotate-6 absolute -top-2 right-4 lg:right-1 text-right select-none">
+          Dream<br />Plan<br />Achieve
         </div>
-
-        <div class="calculator-wrapper">
-            <div class="glass-card">
-                <div class="calc-header">
-                    <h2>حاسبة القرض</h2>
-                    <p>خصص مبلغ القرض وفترة السداد حسب احتياجاتك</p>
-                </div>
-
-                <div class="input-group">
-                    <div class="label-row">
-                        <label>مبلغ القرض</label>
-                        <span id="amount-display">5,000 درهم</span>
-                    </div>
-                    <input type="range" id="amount-slider" min="1000" max="50000" step="500" value="5000">
-                    <div class="slider-limits">
-                        <span>1,000 د.م.</span>
-                        <span>50,000 د.م.</span>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <div class="label-row">
-                        <label>مدة السداد</label>
-                        <span id="term-display">12 شهراً</span>
-                    </div>
-                    <input type="range" id="term-slider" min="3" max="24" step="1" value="12">
-                    <div class="slider-limits">
-                        <span>3 أشهر</span>
-                        <span>24 شهراً</span>
-                    </div>
-                </div>
-
-                <div class="result-box">
-                    <label>الدفعة الشهرية</label>
-                    <div class="monthly-payment" id="payment-display">448 درهم</div>
-                </div>
-
-                <button class="btn-apply">قدم طلبك الآن <i class="fa-solid fa-arrow-left"></i></button>
+        <div class="flex items-end gap-2 px-3.5 py-2.5 rounded-2xl bg-white/85 backdrop-blur-xs border border-white shadow-md mt-4">
+          <!-- Short Coin Stack -->
+          <div class="flex flex-col-reverse gap-0.5">
+            <div class="coin"></div>
+            <div class="coin"></div>
+            <div class="coin"></div>
+            <div class="coin"></div>
+          </div>
+          <!-- Tall Coin Stack with Sprout -->
+          <div class="flex flex-col items-center">
+            <svg class="w-5 h-5 text-brand-greenMid -mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 22V11m0 0c0-4.5 3.5-7 8-7 0 4.5-3.5 7-8 7zm0 0c0-3.5-2.8-5.5-6.5-5.5 0 3.5 2.8 5.5 6.5 5.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="flex flex-col-reverse gap-0.5">
+              <div class="coin"></div>
+              <div class="coin"></div>
+              <div class="coin"></div>
+              <div class="coin"></div>
+              <div class="coin"></div>
+              <div class="coin"></div>
             </div>
+          </div>
+          <!-- Wooden House Graphic -->
+          <svg class="w-12 h-10 shrink-0" viewBox="0 0 48 42" fill="none">
+            <path d="M24 4L4 20h6v18h28V20h6L24 4z" fill="#e6cfa3" stroke="#9e7b44" stroke-width="2" stroke-linejoin="round" />
+            <rect x="20" y="25" width="8" height="13" rx="1" fill="#b68d4c" />
+            <rect x="13" y="21" width="5" height="5" rx="0.5" fill="#fff8eb" stroke="#9e7b44" stroke-width="1" />
+            <rect x="30" y="21" width="5" height="5" rx="0.5" fill="#fff8eb" stroke="#9e7b44" stroke-width="1" />
+          </svg>
         </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-6 space-y-6">
+
+    <!-- 2. NAVY-BLUE PROMOTIONAL BANNER -->
+    <section
+      aria-label="Loan turnaround promotion"
+      class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-navyDeep via-brand-navy to-[#12526e] text-white text-center px-6 py-8 shadow-lg"
+    >
+      <!-- Decorative background circles -->
+      <div class="w-36 h-36 rounded-full bg-white/5 absolute -top-12 -right-8 pointer-events-none"></div>
+      <div class="w-28 h-28 rounded-full bg-white/5 absolute -bottom-14 -left-8 pointer-events-none"></div>
+
+      <h2 class="relative text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Get Your Loan <span class="text-brand-goldLight">within 24 hours</span>
+      </h2>
+      <p class="relative mt-2 text-xs sm:text-sm text-white/85 font-medium">
+        Fast approval &bull; Affordable rates &bull; Flexible terms
+      </p>
     </section>
 
-    <!-- About / Features Section -->
-    <section class="about" id="about">
-        <h2>لماذا تختار كاش بلوس موبايل؟</h2>
-        <p class="subtitle-section">خدمات مالية رقمية متكاملة وسريعة تلبي تطلعات المغاربة أينما كانوا</p>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="icon-box">
-                    <i class="fa-solid fa-stopwatch"></i>
-                </div>
-                <h3>تحويل فوري للأموال</h3>
-                <p>بمجرد الموافقة على طلبك، يتم تحويل القرض فوراً إلى حسابك كاش بلوس موبايل دون الحاجة للانتظار في الطوابير.</p>
+    <!-- 3. WHITE 'BANK LOAN APPLICATION' CARD -->
+    <section
+      id="application"
+      aria-label="Bank Loan Application Calculator"
+      class="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-lg border border-[#eceae4]"
+    >
+      <!-- Card Heading -->
+      <div class="text-center mb-8">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 inline-block">
+          Bank Loan Application
+        </h2>
+        <div class="w-12 h-1 bg-brand-gold rounded-full mx-auto mt-2"></div>
+      </div>
+
+      <!-- 2-Column Application Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-[1.45fr_0.85fr] gap-8 items-start">
+
+        <!-- LEFT COLUMN: Interactive Loan Calculator -->
+        <div class="text-center">
+          <!-- Loan Amount Slider -->
+          <div>
+            <label for="loanAmountSlider" class="block text-[11px] font-extrabold tracking-widest uppercase text-slate-500">
+              Loan Amount
+            </label>
+            <div id="amountDisplay" class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              SZL1,000
             </div>
-            <div class="feature-card">
-                <div class="icon-box">
-                    <i class="fa-solid fa-percent"></i>
-                </div>
-                <h3>نسب فائدة تفضيلية</h3>
-                <p>نقدم لك أسعار فائدة تنافسية وشفافة تبدأ من 7.5% سنوياً، دون رسوم خفية وبشروط واضحة تماماً.</p>
+
+            <div class="mt-4">
+              <input
+                type="range"
+                id="loanAmountSlider"
+                class="loan-slider"
+                min="1000"
+                max="200000"
+                step="1000"
+                value="1000"
+                aria-valuemin="1000"
+                aria-valuemax="200000"
+                aria-valuenow="1000"
+              />
+              <div class="mt-2 flex justify-between text-[11px] font-semibold text-slate-400">
+                <span>SZL 1,000</span>
+                <span>SZL 200,000</span>
+              </div>
             </div>
-            <div class="feature-card">
-                <div class="icon-box">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                </div>
-                <h3>رقمي 100% وبسيط</h3>
-                <p>قم بإدارة ومتابعة قرضك بالكامل مباشرة من هاتفك عبر تطبيق Cash Plus Mobile. تقديم، تتبع، وسداد بكل سهولة.</p>
+          </div>
+
+          <!-- Loan Term Selector Grid -->
+          <div class="mt-7">
+            <span class="block text-[11px] font-extrabold tracking-widest uppercase text-slate-500">
+              Loan Term
+            </span>
+            <div id="termDisplay" class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900">
+              1 months
             </div>
+
+            <div class="mt-3.5 grid grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label="Select loan term in months">
+              <button
+                type="button"
+                data-months="1"
+                class="term-btn active rounded-xl py-3 px-2 border-[1.5px] border-brand-greenDark bg-brand-greenDark text-white shadow-md transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">1</span>
+                <span class="unit text-[11px] font-semibold opacity-90">months</span>
+              </button>
+
+              <button
+                type="button"
+                data-months="2"
+                class="term-btn rounded-xl py-3 px-2 border-[1.5px] border-[#dfe5e2] bg-white text-slate-900 hover:border-brand-greenMid transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">2</span>
+                <span class="unit text-[11px] font-semibold text-slate-500">months</span>
+              </button>
+
+              <button
+                type="button"
+                data-months="3"
+                class="term-btn rounded-xl py-3 px-2 border-[1.5px] border-[#dfe5e2] bg-white text-slate-900 hover:border-brand-greenMid transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">3</span>
+                <span class="unit text-[11px] font-semibold text-slate-500">months</span>
+              </button>
+
+              <button
+                type="button"
+                data-months="4"
+                class="term-btn rounded-xl py-3 px-2 border-[1.5px] border-[#dfe5e2] bg-white text-slate-900 hover:border-brand-greenMid transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">4</span>
+                <span class="unit text-[11px] font-semibold text-slate-500">months</span>
+              </button>
+
+              <button
+                type="button"
+                data-months="5"
+                class="term-btn rounded-xl py-3 px-2 border-[1.5px] border-[#dfe5e2] bg-white text-slate-900 hover:border-brand-greenMid transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">5</span>
+                <span class="unit text-[11px] font-semibold text-slate-500">months</span>
+              </button>
+
+              <button
+                type="button"
+                data-months="6"
+                class="term-btn rounded-xl py-3 px-2 border-[1.5px] border-[#dfe5e2] bg-white text-slate-900 hover:border-brand-greenMid transition-all flex flex-col items-center justify-center cursor-pointer"
+              >
+                <span class="num text-base font-extrabold leading-tight">6</span>
+                <span class="unit text-[11px] font-semibold text-slate-500">months</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Monthly Payment Box -->
+          <div class="mt-6 mx-auto max-w-xs rounded-xl bg-[#f7faf8] border-[1.5px] border-[#cde2d7] p-4 sm:p-5">
+            <div class="text-[11px] font-extrabold tracking-widest uppercase text-slate-500">
+              Monthly Payment
+            </div>
+            <div id="monthlyPayment" class="mt-1 text-2xl sm:text-3xl font-extrabold text-brand-greenDark tracking-tight">
+              SZL1045.00
+            </div>
+            <div class="mt-1 text-[11px] font-semibold text-slate-500">
+              Estimated at 4.5% monthly rate
+            </div>
+          </div>
+
+          <!-- Apply Now Button -->
+          <button
+            type="button"
+            id="applyBtn"
+            class="mt-5 inline-flex items-center justify-center rounded-xl bg-gradient-to-b from-brand-greenMid to-brand-greenDark hover:brightness-105 active:scale-[0.99] text-white text-xs font-extrabold tracking-widest uppercase px-8 py-3.5 shadow-md shadow-brand-greenDark/25 transition-all cursor-pointer"
+          >
+            Apply Now
+          </button>
         </div>
+
+        <!-- RIGHT COLUMN: Three Benefit Cards -->
+        <aside class="flex flex-col gap-3.5" aria-label="Key loan benefits">
+          <!-- Card 1: Fast Approval -->
+          <div class="flex items-center gap-3.5 p-4 rounded-xl bg-[#fcfcfb] border border-[#eceae4] hover:border-[#cbd8d1] transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-[#b77910] grid place-items-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">Fast Approval</div>
+              <div class="text-xs text-slate-500 mt-0.5">Within 24 hours</div>
+            </div>
+          </div>
+
+          <!-- Card 2: Low Rates -->
+          <div class="flex items-center gap-3.5 p-4 rounded-xl bg-[#fcfcfb] border border-[#eceae4] hover:border-[#cbd8d1] transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-[#b77910] grid place-items-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">Low Rates</div>
+              <div class="text-xs text-slate-500 mt-0.5">From 4.5%</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Secure -->
+          <div class="flex items-center gap-3.5 p-4 rounded-xl bg-[#fcfcfb] border border-[#eceae4] hover:border-[#cbd8d1] transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-brand-goldSoft text-[#b77910] grid place-items-center shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">Secure</div>
+              <div class="text-xs text-slate-500 mt-0.5">100% confidential</div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-col">
-                <div class="logo-container" style="margin-bottom: 20px;">
-                    <svg class="logo-mark" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="46" fill="#ffffff" />
-                        <path d="M 12,56 A 46 46 0 0 0 88 56 C 77,75 56,92 12,56 Z" fill="#F5B913" />
-                        <path d="M 16,60 C 14,35 40,16 61,28 C 40,19 23,37 28,53 C 31,62 44,62 55,53 C 64,46 70,28 55,28 C 44,28 40,43 47,55 C 52,64 61,62 66,51" 
-                              fill="none" stroke="#008F95" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <polygon points="34,20 18,28 26,44" fill="#008F95" />
-                    </svg>
-                    <div class="logo-text">
-                        <div class="logo-title">
-                            <span class="logo-cash">CASH</span> <span class="logo-plus">PLUS</span>
-                        </div>
-                        <div class="logo-subtitle" style="color: #ffffff;">MOBILE</div>
-                    </div>
-                </div>
-                <p>التطبيق المالي الشامل المصمم لتسهيل حياتكم اليومية وتدبير معاملاتكم المالية بأمان في المغرب.</p>
-                <div class="social-icons">
-                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>روابط سريعة</h4>
-                <a href="#home">الرئيسية</a>
-                <a href="#about">لماذا كاش بلوس؟</a>
-                <a href="#">شبكة وكالاتنا بالمغرب</a>
-                <a href="#">خدمات كاش بلوس موبايل</a>
-            </div>
-            <div class="footer-col">
-                <h4>الشروط والقوانين</h4>
-                <a href="#">شروط الخدمة</a>
-                <a href="#">سياسة الخصوصية</a>
-                <a href="#">عقد القرض والالتزامات</a>
-                <a href="#">حماية المستهلك</a>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2026 كاش بلوس المغرب (Cash Plus Maroc). جميع الحقوق محفوظة. خاضع لرقابة بنك المغرب.
-        </div>
-    </footer>
+  <script>
+    // DOM Elements
+    const slider = document.getElementById("loanAmountSlider");
+    const amountDisplay = document.getElementById("amountDisplay");
+    const termDisplay = document.getElementById("termDisplay");
+    const monthlyPaymentEl = document.getElementById("monthlyPayment");
+    const termButtons = document.querySelectorAll(".term-btn");
+    const applyBtn = document.getElementById("applyBtn");
 
-    <script>
-        const amountSlider = document.getElementById('amount-slider');
-        const termSlider = document.getElementById('term-slider');
-        const amountDisplay = document.getElementById('amount-display');
-        const termDisplay = document.getElementById('term-display');
-        const paymentDisplay = document.getElementById('payment-display');
+    let selectedMonths = 1;
+    const MONTHLY_RATE = 0.045; // 4.5% monthly rate
 
-        // Reasonable annual interest rate for consumer micro-loans in Morocco (approx 8.5% p.a.)
-        const ANNUAL_INTEREST_RATE = 0.085;
+    /**
+     * Format currency in SZL
+     * @param {number} amount
+     * @param {number} decimals
+     * @param {boolean} useGrouping
+     */
+    function formatSZL(amount, decimals = 0, useGrouping = true) {
+      return (
+        "SZL" +
+        Number(amount).toLocaleString("en-US", {
+          useGrouping: useGrouping,
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        })
+      );
+    }
 
-        function calculateEMI() {
-            const principal = parseFloat(amountSlider.value);
-            const months = parseFloat(termSlider.value);
-            const r = ANNUAL_INTEREST_RATE / 12;
-            const emi = (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    /**
+     * Update slider green progress bar fill
+     */
+    function updateSliderFill() {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const val = Number(slider.value);
+      const percent = ((val - min) / (max - min)) * 100;
+      slider.style.setProperty("--progress", `${percent}%`);
+      slider.setAttribute("aria-valuenow", String(val));
+    }
 
-            amountDisplay.textContent = principal.toLocaleString('ar-MA') + ' درهم';
-            
-            let termText = months + ' أشهر';
-            if (months === 3) termText = '3 أشهر';
-            else if (months === 12) termText = '12 شهراً';
-            else if (months === 24) termText = '24 شهراً';
-            else termText = months + ' شهراً';
-            termDisplay.textContent = termText;
+    /**
+     * Recalculate loan amount, term, and monthly payment
+     */
+    function updateCalculator() {
+      const principal = Number(slider.value);
+      const totalRepayable = principal * (1 + MONTHLY_RATE * selectedMonths);
+      const monthlyPayment = totalRepayable / selectedMonths;
 
-            paymentDisplay.textContent = Math.round(emi).toLocaleString('ar-MA') + ' درهم';
+      amountDisplay.textContent = formatSZL(principal, 0, true);
+      termDisplay.textContent = `${selectedMonths} months`;
+      monthlyPaymentEl.textContent = formatSZL(monthlyPayment, 2, monthlyPayment >= 10000);
+      updateSliderFill();
+    }
+
+    // Slider input listener
+    slider.addEventListener("input", updateCalculator);
+
+    // Term buttons click listener
+    termButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        termButtons.forEach((b) => {
+          b.classList.remove("active", "border-brand-greenDark", "bg-brand-greenDark", "text-white", "shadow-md");
+          b.classList.add("border-[#dfe5e2]", "bg-white", "text-slate-900");
+          const unitSpan = b.querySelector(".unit");
+          if (unitSpan) {
+            unitSpan.classList.remove("opacity-90");
+            unitSpan.classList.add("text-slate-500");
+          }
+        });
+
+        btn.classList.add("active", "border-brand-greenDark", "bg-brand-greenDark", "text-white", "shadow-md");
+        btn.classList.remove("border-[#dfe5e2]", "bg-white", "text-slate-900");
+        const activeUnit = btn.querySelector(".unit");
+        if (activeUnit) {
+          activeUnit.classList.remove("text-slate-500");
+          activeUnit.classList.add("opacity-90");
         }
 
-        amountSlider.addEventListener('input', calculateEMI);
-        termSlider.addEventListener('input', calculateEMI);
-        calculateEMI();
+        selectedMonths = Number(btn.dataset.months);
+        updateCalculator();
+      });
+    });
 
-        const applyBtn = document.querySelector('.btn-apply');
+    // Navigate to detail.html with selected loan parameters
+    applyBtn.addEventListener("click", () => {
+      const principal = Number(slider.value);
+      const totalRepayable = principal * (1 + MONTHLY_RATE * selectedMonths);
+      const monthlyPayment = totalRepayable / selectedMonths;
 
-        applyBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            sessionStorage.setItem('loanAmount', amountSlider.value);
+      const params = new URLSearchParams({
+        amount: String(principal),
+        months: String(selectedMonths),
+        monthly: monthlyPayment.toFixed(2),
+        total: totalRepayable.toFixed(2),
+        rate: String(MONTHLY_RATE * 100),
+      });
 
-            this.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري معالجة الطلب...';
-            this.style.opacity = '0.8';
-            this.style.cursor = 'not-allowed';
+      window.location.href = `detail.html?${params.toString()}`;
+    });
 
-            setTimeout(() => {
-                window.location.href = 'apply.html';
-            }, 1500);
-        });
-    </script>
+    // Initialize on page load
+    updateCalculator();
+  </script>
 </body>
-
 </html>
